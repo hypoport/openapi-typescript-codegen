@@ -1,4 +1,4 @@
-import { createContainer } from 'thirty/inject';
+import { createContainer } from '@europace/thrty-inject';
 
 import { httpClientFactory } from '../http/http-client';
 {{#each services}}
@@ -11,7 +11,7 @@ export class HomecloudApiService {
   {{#each services}}
   readonly {{{lowerCase name}}}Api: {{{name}}}{{{@root.postfix}}};
   {{/each}}
-  
+
   constructor(serviceConfig: ApiServiceOptions) {
     if ('baseUrl' in serviceConfig && 'stage' in serviceConfig) {
       throw new Error('Please provide only baseUrl or stage, not both!');
