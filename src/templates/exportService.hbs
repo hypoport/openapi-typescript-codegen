@@ -66,7 +66,15 @@ export const {{{lowerCase name}}}{{{@root.postfix}}}Factory = ({ baseUrl, httpCl
       {{#if (isEqual method 'GET')}}
         return httpClient.{{{lowerCase method}}}(url, {{>accessTokenOrUndefined}} timeout);
       {{else if (isEqual method 'DELETE')}}
-        return httpClient.{{{lowerCase method}}}(url, {{>accessTokenOrUndefined}} timeout);
+        return httpClient.delete(url, {{>accessTokenOrUndefined}} timeout{{#if parametersHeader}}, {
+          {{#each parametersHeader}}
+          {{#if isRequired}}
+          "{{{prop}}}": {{{name}}},
+          {{else}}
+          ...({{{name}}} == null ? {} : { "{{{prop}}}": {{{name}}} }),
+          {{/if}}
+          {{/each}}
+        }{{/if}});
       {{else}}
         return httpClient.{{{lowerCase method}}}(url, {{>requestBodyOrUndefined}} {{>accessTokenOrUndefined}} timeout);
       {{/if}}
